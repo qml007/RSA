@@ -1,0 +1,200 @@
+using System.Security.Cryptography;
+using System.Text;
+using System.Text.Json;
+
+namespace RSATest
+{
+    public partial class Form1 : Form
+    {
+        public Form1()
+        {
+            InitializeComponent();
+        }
+
+        private void SelectPrivateKeyButton_Click(object? sender, EventArgs e)
+        {
+            using OpenFileDialog dialog = new()
+            {
+                Title = "选择 RSA 私钥文件",
+                Filter = "PEM 密钥文件 (*.pem)|*.pem|所有文件 (*.*)|*.*",
+                CheckFileExists = true
+            };
+
+            if (dialog.ShowDialog() == DialogResult.OK)
+            {
+                privateKeyTextBox.Text = dialog.FileName;
+            }
+        }
+
+        private void EncryptButton_Click(object? sender, EventArgs e)
+        {
+            if (string.IsNullOrWhiteSpace(privateKeyTextBox.Text) ||
+                !File.Exists(privateKeyTextBox.Text))
+            {
+                MessageBox.Show("请选择有效的 RSA 私钥文件。", "参数错误", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+
+            if (string.IsNullOrEmpty(plainTextTextBox.Text))
+            {
+                MessageBox.Show("请输入要处理的文本。", "参数错误", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+
+            using SaveFileDialog saveDialog = new()
+            {
+                Title = "保存 license 文件",
+                Filter = "License 文件 (*.license)|*.license|所有文件 (*.*)|*.*",
+                DefaultExt = "license",
+                AddExtension = true,
+                FileName = "license.license",
+                OverwritePrompt = true
+            };
+
+            if (saveDialog.ShowDialog() != DialogResult.OK)
+            {
+                return;
+            }
+
+            try
+            {
+                using RSA rsa = RSA.Create();
+                rsa.ImportFromPem(File.ReadAllText(privateKeyTextBox.Text));
+
+                byte[] contentBytes = Encoding.UTF8.GetBytes(plainTextTextBox.Text);
+                byte[] signatureBytes = rsa.SignData(
+                    contentBytes,
+                    HashAlgorithmName.SHA256,
+                    RSASignaturePadding.Pkcs1);
+
+                LicenseDocument license = new()
+                {
+                    Content = Convert.ToBase64String(contentBytes),
+                    Signature = Convert.ToBase64String(signatureBytes)
+                };
+
+                string json = JsonSerializer.Serialize(license, new JsonSerializerOptions
+                {
+                    WriteIndented = true
+                });
+
+                File.WriteAllText(saveDialog.FileName, json, Encoding.UTF8);
+
+                MessageBox.Show(
+                    "License 文件生成成功。",
+                    "操作成功",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Information);
+            }
+            catch (Exception exception) when (exception is CryptographicException || exception is IOException || exception is UnauthorizedAccessException)
+            {
+                MessageBox.Show(
+                    $"使用私钥生成 license 文件失败：\r\n{exception.Message}",
+                    "操作失败",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Error);
+            }
+        }
+
+        private void SelectPublicKeyButton_Click(object? sender, EventArgs e)
+        {
+            using OpenFileDialog dialog = new()
+            {
+                Title = "选择 RSA 公钥文件",
+                Filter = "PEM 密钥文件 (*.pem)|*.pem|所有文件 (*.*)|*.*",
+                CheckFileExists = true
+            };
+
+            if (dialog.ShowDialog() == DialogResult.OK)
+            {
+                publicKeyTextBox.Text = dialog.FileName;
+            }
+        }
+
+        private void SelectLicenseButton_Click(object? sender, EventArgs e)
+        {
+            using OpenFileDialog dialog = new()
+            {
+                Title = "选择 license 文件",
+                Filter = "License 文件 (*.license)|*.license|所有文件 (*.*)|*.*",
+                CheckFileExists = true
+            };
+
+            if (dialog.ShowDialog() == DialogResult.OK)
+            {
+                licenseTextBox.Text = dialog.FileName;
+            }
+        }
+
+        private void DecryptButton_Click(object? sender, EventArgs e)
+        {
+            decryptedTextBox.Clear();
+
+            if (string.IsNullOrWhiteSpace(publicKeyTextBox.Text) ||
+                !File.Exists(publicKeyTextBox.Text))
+            {
+                MessageBox.Show("请选择有效的 RSA 公钥文件。", "参数错误", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+
+            if (string.IsNullOrWhiteSpace(licenseTextBox.Text) ||
+                !File.Exists(licenseTextBox.Text))
+            {
+                MessageBox.Show("请选择有效的 license 文件。", "参数错误", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+
+            try
+            {
+                LicenseDocument? license = JsonSerializer.Deserialize<LicenseDocument>(
+                    File.ReadAllText(licenseTextBox.Text));
+
+                if (license is null || string.IsNullOrWhiteSpace(license.Content) ||
+                    string.IsNullOrWhiteSpace(license.Signature))
+                {
+                    throw new InvalidDataException("license 文件格式无效。");
+                }
+
+                byte[] contentBytes = Convert.FromBase64String(license.Content);
+                byte[] signatureBytes = Convert.FromBase64String(license.Signature);
+
+                using RSA rsa = RSA.Create();
+                rsa.ImportFromPem(File.ReadAllText(publicKeyTextBox.Text));
+
+                bool valid = rsa.VerifyData(
+                    contentBytes,
+                    signatureBytes,
+                    HashAlgorithmName.SHA256,
+                    RSASignaturePadding.Pkcs1);
+
+                if (!valid)
+                {
+                    MessageBox.Show(
+                        "license 验证失败：公钥与私钥不匹配，或 license 文件已被修改。",
+                        "解密失败",
+                        MessageBoxButtons.OK,
+                        MessageBoxIcon.Error);
+                    return;
+                }
+
+                decryptedTextBox.Text = Encoding.UTF8.GetString(contentBytes);
+                MessageBox.Show("license 验证成功。", "操作成功", MessageBoxButtons.OK, MessageBoxIcon.Information);
+            }
+            catch (Exception exception) when (exception is CryptographicException || exception is JsonException || exception is FormatException || exception is InvalidDataException || exception is IOException || exception is UnauthorizedAccessException)
+            {
+                MessageBox.Show(
+                    $"license 解密/验证失败：\r\n{exception.Message}",
+                    "解密失败",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Error);
+            }
+        }
+
+        private sealed class LicenseDocument
+        {
+            public string Content { get; set; } = string.Empty;
+
+            public string Signature { get; set; } = string.Empty;
+        }
+    }
+}
