@@ -1,10 +1,10 @@
-using System.Security.Cryptography;
+ï»¿using System.Security.Cryptography;
 
 namespace RSABuilder
 {
-    public partial class Form1 : Form
+    public partial class FmBuilder1 : Form
     {
-        public Form1()
+        public FmBuilder1()
         {
             InitializeComponent();
         }
@@ -13,7 +13,7 @@ namespace RSABuilder
         {
             using FolderBrowserDialog folderDialog = new()
             {
-                Description = "ÇëÑ¡Ôñ±£´æ RSA ¹«Ô¿ºÍË½Ô¿µÄÄ¿±êÎÄ¼ş¼Ğ",
+                Description = "è¯·é€‰æ‹©ä¿å­˜ RSA å…¬é’¥å’Œç§é’¥çš„ç›®æ ‡æ–‡ä»¶å¤¹",
                 UseDescriptionForTitle = true,
                 ShowNewFolderButton = true
             };
@@ -29,8 +29,8 @@ namespace RSABuilder
             if (File.Exists(publicKeyPath) || File.Exists(privateKeyPath))
             {
                 DialogResult result = MessageBox.Show(
-                    "Ä¿±êÎÄ¼ş¼ĞÖĞÒÑ´æÔÚ¹«Ô¿»òË½Ô¿ÎÄ¼ş£¬ÊÇ·ñ¸²¸Ç£¿",
-                    "È·ÈÏ¸²¸Ç",
+                    "ç›®æ ‡æ–‡ä»¶å¤¹ä¸­å·²å­˜åœ¨å…¬é’¥æˆ–ç§é’¥æ–‡ä»¶ï¼Œæ˜¯å¦è¦†ç›–ï¼Ÿ",
+                    "ç¡®è®¤è¦†ç›–",
                     MessageBoxButtons.YesNo,
                     MessageBoxIcon.Warning);
 
@@ -51,16 +51,16 @@ namespace RSABuilder
                 File.WriteAllText(privateKeyPath, privateKey);
 
                 MessageBox.Show(
-                    $"RSA ¹«Ô¿ºÍË½Ô¿ÒÑÉú³É£º\r\n\r\n{publicKeyPath}\r\n{privateKeyPath}",
-                    "Éú³É³É¹¦",
+                    $"RSA å…¬é’¥å’Œç§é’¥å·²ç”Ÿæˆï¼š\r\n\r\n{publicKeyPath}\r\n{privateKeyPath}",
+                    "ç”ŸæˆæˆåŠŸ",
                     MessageBoxButtons.OK,
                     MessageBoxIcon.Information);
             }
             catch (Exception exception)
             {
                 MessageBox.Show(
-                    $"Éú³É RSA ÃÜÔ¿Ê§°Ü£º\r\n{exception.Message}",
-                    "²Ù×÷Ê§°Ü",
+                    $"ç”Ÿæˆ RSA å¯†é’¥å¤±è´¥ï¼š\r\n{exception.Message}",
+                    "æ“ä½œå¤±è´¥",
                     MessageBoxButtons.OK,
                     MessageBoxIcon.Error);
             }

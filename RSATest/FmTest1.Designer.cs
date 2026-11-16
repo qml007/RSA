@@ -1,6 +1,6 @@
-namespace RSATest
+ï»¿namespace RSATest
 {
-    partial class Form1
+    partial class FmTest1
     {
         private System.ComponentModel.IContainer components = null;
         private GroupBox encryptGroupBox;
@@ -63,28 +63,28 @@ namespace RSATest
             encryptGroupBox.Controls.Add(encryptButton);
             encryptGroupBox.Location = new Point(12, 12);
             encryptGroupBox.Size = new Size(826, 190);
-            encryptGroupBox.Text = "¼ÓÃÜÇø£¨Ê¹ÓÃË½Ô¿Éú³É License£©";
+            encryptGroupBox.Text = "åŠ å¯†åŒºï¼ˆä½¿ç”¨ç§é’¥ç”Ÿæˆ Licenseï¼‰";
 
             privateKeyLabel.AutoSize = true;
             privateKeyLabel.Location = new Point(18, 32);
-            privateKeyLabel.Text = "Ë½Ô¿ÎÄ¼ş£º";
+            privateKeyLabel.Text = "ç§é’¥æ–‡ä»¶ï¼š";
             privateKeyTextBox.Location = new Point(90, 28);
             privateKeyTextBox.Size = new Size(600, 23);
             selectPrivateKeyButton.Location = new Point(700, 27);
             selectPrivateKeyButton.Size = new Size(105, 25);
-            selectPrivateKeyButton.Text = "Ñ¡ÔñË½Ô¿";
+            selectPrivateKeyButton.Text = "é€‰æ‹©ç§é’¥";
             selectPrivateKeyButton.Click += SelectPrivateKeyButton_Click;
 
             plainTextLabel.AutoSize = true;
             plainTextLabel.Location = new Point(18, 70);
-            plainTextLabel.Text = "ÊäÈëÎÄ±¾£º";
+            plainTextLabel.Text = "è¾“å…¥æ–‡æœ¬ï¼š";
             plainTextTextBox.Location = new Point(90, 67);
             plainTextTextBox.Multiline = true;
             plainTextTextBox.ScrollBars = ScrollBars.Vertical;
             plainTextTextBox.Size = new Size(600, 78);
             encryptButton.Location = new Point(700, 91);
             encryptButton.Size = new Size(105, 40);
-            encryptButton.Text = "¼ÓÃÜ";
+            encryptButton.Text = "åŠ å¯†";
             encryptButton.Click += EncryptButton_Click;
 
             decryptGroupBox.Controls.Add(publicKeyLabel);
@@ -98,36 +98,36 @@ namespace RSATest
             decryptGroupBox.Controls.Add(decryptedTextBox);
             decryptGroupBox.Location = new Point(12, 214);
             decryptGroupBox.Size = new Size(826, 280);
-            decryptGroupBox.Text = "½âÃÜÇø£¨Ê¹ÓÃ¹«Ô¿ÑéÖ¤ License£©";
+            decryptGroupBox.Text = "è§£å¯†åŒºï¼ˆä½¿ç”¨å…¬é’¥éªŒè¯ Licenseï¼‰";
 
             publicKeyLabel.AutoSize = true;
             publicKeyLabel.Location = new Point(18, 32);
-            publicKeyLabel.Text = "¹«Ô¿ÎÄ¼ş£º";
+            publicKeyLabel.Text = "å…¬é’¥æ–‡ä»¶ï¼š";
             publicKeyTextBox.Location = new Point(90, 28);
             publicKeyTextBox.Size = new Size(600, 23);
             selectPublicKeyButton.Location = new Point(700, 27);
             selectPublicKeyButton.Size = new Size(105, 25);
-            selectPublicKeyButton.Text = "Ñ¡Ôñ¹«Ô¿";
+            selectPublicKeyButton.Text = "é€‰æ‹©å…¬é’¥";
             selectPublicKeyButton.Click += SelectPublicKeyButton_Click;
 
             licenseLabel.AutoSize = true;
             licenseLabel.Location = new Point(18, 68);
-            licenseLabel.Text = "License ÎÄ¼ş£º";
+            licenseLabel.Text = "License æ–‡ä»¶ï¼š";
             licenseTextBox.Location = new Point(90, 64);
             licenseTextBox.Size = new Size(600, 23);
             selectLicenseButton.Location = new Point(700, 63);
             selectLicenseButton.Size = new Size(105, 25);
-            selectLicenseButton.Text = "Ñ¡Ôñ License";
+            selectLicenseButton.Text = "é€‰æ‹© License";
             selectLicenseButton.Click += SelectLicenseButton_Click;
 
             decryptButton.Location = new Point(700, 103);
             decryptButton.Size = new Size(105, 40);
-            decryptButton.Text = "½âÃÜ";
+            decryptButton.Text = "è§£å¯†";
             decryptButton.Click += DecryptButton_Click;
 
             decryptedTextLabel.AutoSize = true;
             decryptedTextLabel.Location = new Point(18, 111);
-            decryptedTextLabel.Text = "½âÃÜ½á¹û£º";
+            decryptedTextLabel.Text = "è§£å¯†ç»“æœï¼š";
             decryptedTextBox.Location = new Point(90, 108);
             decryptedTextBox.Multiline = true;
             decryptedTextBox.ReadOnly = true;
@@ -141,7 +141,7 @@ namespace RSATest
             Controls.Add(decryptGroupBox);
             Name = "Form1";
             StartPosition = FormStartPosition.CenterScreen;
-            Text = "RSA License ²âÊÔ¹¤¾ß";
+            Text = "RSA License æµ‹è¯•å·¥å…·";
             encryptGroupBox.ResumeLayout(false);
             encryptGroupBox.PerformLayout();
             decryptGroupBox.ResumeLayout(false);

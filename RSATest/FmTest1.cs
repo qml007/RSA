@@ -1,12 +1,12 @@
-using System.Security.Cryptography;
+ï»¿using System.Security.Cryptography;
 using System.Text;
 using System.Text.Json;
 
 namespace RSATest
 {
-    public partial class Form1 : Form
+    public partial class FmTest1 : Form
     {
-        public Form1()
+        public FmTest1()
         {
             InitializeComponent();
         }
@@ -15,8 +15,8 @@ namespace RSATest
         {
             using OpenFileDialog dialog = new()
             {
-                Title = "Ñ¡Ôñ RSA Ë½Ô¿ÎÄ¼ş",
-                Filter = "PEM ÃÜÔ¿ÎÄ¼ş (*.pem)|*.pem|ËùÓĞÎÄ¼ş (*.*)|*.*",
+                Title = "é€‰æ‹© RSA ç§é’¥æ–‡ä»¶",
+                Filter = "PEM å¯†é’¥æ–‡ä»¶ (*.pem)|*.pem|æ‰€æœ‰æ–‡ä»¶ (*.*)|*.*",
                 CheckFileExists = true
             };
 
@@ -31,20 +31,20 @@ namespace RSATest
             if (string.IsNullOrWhiteSpace(privateKeyTextBox.Text) ||
                 !File.Exists(privateKeyTextBox.Text))
             {
-                MessageBox.Show("ÇëÑ¡ÔñÓĞĞ§µÄ RSA Ë½Ô¿ÎÄ¼ş¡£", "²ÎÊı´íÎó", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                MessageBox.Show("è¯·é€‰æ‹©æœ‰æ•ˆçš„ RSA ç§é’¥æ–‡ä»¶ã€‚", "å‚æ•°é”™è¯¯", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return;
             }
 
             if (string.IsNullOrEmpty(plainTextTextBox.Text))
             {
-                MessageBox.Show("ÇëÊäÈëÒª´¦ÀíµÄÎÄ±¾¡£", "²ÎÊı´íÎó", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                MessageBox.Show("è¯·è¾“å…¥è¦å¤„ç†çš„æ–‡æœ¬ã€‚", "å‚æ•°é”™è¯¯", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return;
             }
 
             using SaveFileDialog saveDialog = new()
             {
-                Title = "±£´æ license ÎÄ¼ş",
-                Filter = "License ÎÄ¼ş (*.license)|*.license|ËùÓĞÎÄ¼ş (*.*)|*.*",
+                Title = "ä¿å­˜ license æ–‡ä»¶",
+                Filter = "License æ–‡ä»¶ (*.license)|*.license|æ‰€æœ‰æ–‡ä»¶ (*.*)|*.*",
                 DefaultExt = "license",
                 AddExtension = true,
                 FileName = "license.license",
@@ -81,16 +81,16 @@ namespace RSATest
                 File.WriteAllText(saveDialog.FileName, json, Encoding.UTF8);
 
                 MessageBox.Show(
-                    "License ÎÄ¼şÉú³É³É¹¦¡£",
-                    "²Ù×÷³É¹¦",
+                    "License æ–‡ä»¶ç”ŸæˆæˆåŠŸã€‚",
+                    "æ“ä½œæˆåŠŸ",
                     MessageBoxButtons.OK,
                     MessageBoxIcon.Information);
             }
             catch (Exception exception) when (exception is CryptographicException || exception is IOException || exception is UnauthorizedAccessException)
             {
                 MessageBox.Show(
-                    $"Ê¹ÓÃË½Ô¿Éú³É license ÎÄ¼şÊ§°Ü£º\r\n{exception.Message}",
-                    "²Ù×÷Ê§°Ü",
+                    $"ä½¿ç”¨ç§é’¥ç”Ÿæˆ license æ–‡ä»¶å¤±è´¥ï¼š\r\n{exception.Message}",
+                    "æ“ä½œå¤±è´¥",
                     MessageBoxButtons.OK,
                     MessageBoxIcon.Error);
             }
@@ -100,8 +100,8 @@ namespace RSATest
         {
             using OpenFileDialog dialog = new()
             {
-                Title = "Ñ¡Ôñ RSA ¹«Ô¿ÎÄ¼ş",
-                Filter = "PEM ÃÜÔ¿ÎÄ¼ş (*.pem)|*.pem|ËùÓĞÎÄ¼ş (*.*)|*.*",
+                Title = "é€‰æ‹© RSA å…¬é’¥æ–‡ä»¶",
+                Filter = "PEM å¯†é’¥æ–‡ä»¶ (*.pem)|*.pem|æ‰€æœ‰æ–‡ä»¶ (*.*)|*.*",
                 CheckFileExists = true
             };
 
@@ -115,8 +115,8 @@ namespace RSATest
         {
             using OpenFileDialog dialog = new()
             {
-                Title = "Ñ¡Ôñ license ÎÄ¼ş",
-                Filter = "License ÎÄ¼ş (*.license)|*.license|ËùÓĞÎÄ¼ş (*.*)|*.*",
+                Title = "é€‰æ‹© license æ–‡ä»¶",
+                Filter = "License æ–‡ä»¶ (*.license)|*.license|æ‰€æœ‰æ–‡ä»¶ (*.*)|*.*",
                 CheckFileExists = true
             };
 
@@ -133,14 +133,14 @@ namespace RSATest
             if (string.IsNullOrWhiteSpace(publicKeyTextBox.Text) ||
                 !File.Exists(publicKeyTextBox.Text))
             {
-                MessageBox.Show("ÇëÑ¡ÔñÓĞĞ§µÄ RSA ¹«Ô¿ÎÄ¼ş¡£", "²ÎÊı´íÎó", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                MessageBox.Show("è¯·é€‰æ‹©æœ‰æ•ˆçš„ RSA å…¬é’¥æ–‡ä»¶ã€‚", "å‚æ•°é”™è¯¯", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return;
             }
 
             if (string.IsNullOrWhiteSpace(licenseTextBox.Text) ||
                 !File.Exists(licenseTextBox.Text))
             {
-                MessageBox.Show("ÇëÑ¡ÔñÓĞĞ§µÄ license ÎÄ¼ş¡£", "²ÎÊı´íÎó", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                MessageBox.Show("è¯·é€‰æ‹©æœ‰æ•ˆçš„ license æ–‡ä»¶ã€‚", "å‚æ•°é”™è¯¯", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return;
             }
 
@@ -152,7 +152,7 @@ namespace RSATest
                 if (license is null || string.IsNullOrWhiteSpace(license.Content) ||
                     string.IsNullOrWhiteSpace(license.Signature))
                 {
-                    throw new InvalidDataException("license ÎÄ¼ş¸ñÊ½ÎŞĞ§¡£");
+                    throw new InvalidDataException("license æ–‡ä»¶æ ¼å¼æ— æ•ˆã€‚");
                 }
 
                 byte[] contentBytes = Convert.FromBase64String(license.Content);
@@ -170,21 +170,21 @@ namespace RSATest
                 if (!valid)
                 {
                     MessageBox.Show(
-                        "license ÑéÖ¤Ê§°Ü£º¹«Ô¿ÓëË½Ô¿²»Æ¥Åä£¬»ò license ÎÄ¼şÒÑ±»ĞŞ¸Ä¡£",
-                        "½âÃÜÊ§°Ü",
+                        "license éªŒè¯å¤±è´¥ï¼šå…¬é’¥ä¸ç§é’¥ä¸åŒ¹é…ï¼Œæˆ– license æ–‡ä»¶å·²è¢«ä¿®æ”¹ã€‚",
+                        "è§£å¯†å¤±è´¥",
                         MessageBoxButtons.OK,
                         MessageBoxIcon.Error);
                     return;
                 }
 
                 decryptedTextBox.Text = Encoding.UTF8.GetString(contentBytes);
-                MessageBox.Show("license ÑéÖ¤³É¹¦¡£", "²Ù×÷³É¹¦", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                MessageBox.Show("license éªŒè¯æˆåŠŸã€‚", "æ“ä½œæˆåŠŸ", MessageBoxButtons.OK, MessageBoxIcon.Information);
             }
             catch (Exception exception) when (exception is CryptographicException || exception is JsonException || exception is FormatException || exception is InvalidDataException || exception is IOException || exception is UnauthorizedAccessException)
             {
                 MessageBox.Show(
-                    $"license ½âÃÜ/ÑéÖ¤Ê§°Ü£º\r\n{exception.Message}",
-                    "½âÃÜÊ§°Ü",
+                    $"license è§£å¯†/éªŒè¯å¤±è´¥ï¼š\r\n{exception.Message}",
+                    "è§£å¯†å¤±è´¥",
                     MessageBoxButtons.OK,
                     MessageBoxIcon.Error);
             }

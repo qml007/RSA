@@ -1,6 +1,6 @@
 ﻿namespace RSABuilder
 {
-    partial class Form1
+    partial class FmBuilder1
     {
         /// <summary>
         /// Required designer variable.
