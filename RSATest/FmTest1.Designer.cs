@@ -7,8 +7,12 @@
         private Label privateKeyLabel;
         private TextBox privateKeyTextBox;
         private Button selectPrivateKeyButton;
-        private Label plainTextLabel;
-        private TextBox plainTextTextBox;
+        private Label fieldsLabel;
+        private TextBox fieldNameTextBox;
+        private TextBox fieldValueTextBox;
+        private Button addFieldButton;
+        private Button clearFieldsButton;
+        private TextBox fieldsDisplayTextBox;
         private Button encryptButton;
         private GroupBox decryptGroupBox;
         private Label publicKeyLabel;
@@ -38,8 +42,12 @@
             privateKeyLabel = new Label();
             privateKeyTextBox = new TextBox();
             selectPrivateKeyButton = new Button();
-            plainTextLabel = new Label();
-            plainTextTextBox = new TextBox();
+            fieldsLabel = new Label();
+            fieldNameTextBox = new TextBox();
+            fieldValueTextBox = new TextBox();
+            addFieldButton = new Button();
+            clearFieldsButton = new Button();
+            fieldsDisplayTextBox = new TextBox();
             encryptButton = new Button();
             decryptGroupBox = new GroupBox();
             publicKeyLabel = new Label();
@@ -58,11 +66,15 @@
             encryptGroupBox.Controls.Add(privateKeyLabel);
             encryptGroupBox.Controls.Add(privateKeyTextBox);
             encryptGroupBox.Controls.Add(selectPrivateKeyButton);
-            encryptGroupBox.Controls.Add(plainTextLabel);
-            encryptGroupBox.Controls.Add(plainTextTextBox);
+            encryptGroupBox.Controls.Add(fieldsLabel);
+            encryptGroupBox.Controls.Add(fieldNameTextBox);
+            encryptGroupBox.Controls.Add(fieldValueTextBox);
+            encryptGroupBox.Controls.Add(addFieldButton);
+            encryptGroupBox.Controls.Add(clearFieldsButton);
+            encryptGroupBox.Controls.Add(fieldsDisplayTextBox);
             encryptGroupBox.Controls.Add(encryptButton);
             encryptGroupBox.Location = new Point(12, 12);
-            encryptGroupBox.Size = new Size(826, 190);
+            encryptGroupBox.Size = new Size(826, 350);
             encryptGroupBox.Text = "加密区（使用私钥生成 License）";
 
             privateKeyLabel.AutoSize = true;
@@ -75,14 +87,35 @@
             selectPrivateKeyButton.Text = "选择私钥";
             selectPrivateKeyButton.Click += SelectPrivateKeyButton_Click;
 
-            plainTextLabel.AutoSize = true;
-            plainTextLabel.Location = new Point(18, 70);
-            plainTextLabel.Text = "输入文本：";
-            plainTextTextBox.Location = new Point(90, 67);
-            plainTextTextBox.Multiline = true;
-            plainTextTextBox.ScrollBars = ScrollBars.Vertical;
-            plainTextTextBox.Size = new Size(600, 78);
-            encryptButton.Location = new Point(700, 91);
+            fieldsLabel.AutoSize = true;
+            fieldsLabel.Location = new Point(18, 70);
+            fieldsLabel.Text = "添加字段：";
+
+            fieldNameTextBox.Location = new Point(90, 67);
+            fieldNameTextBox.Size = new Size(150, 23);
+            fieldNameTextBox.PlaceholderText = "字段名";
+
+            fieldValueTextBox.Location = new Point(250, 67);
+            fieldValueTextBox.Size = new Size(270, 23);
+            fieldValueTextBox.PlaceholderText = "字段值";
+
+            addFieldButton.Location = new Point(530, 66);
+            addFieldButton.Size = new Size(80, 25);
+            addFieldButton.Text = "添加字段";
+            addFieldButton.Click += AddFieldButton_Click;
+
+            clearFieldsButton.Location = new Point(620, 66);
+            clearFieldsButton.Size = new Size(80, 25);
+            clearFieldsButton.Text = "清除字段";
+            clearFieldsButton.Click += ClearFieldsButton_Click;
+
+            fieldsDisplayTextBox.Location = new Point(90, 105);
+            fieldsDisplayTextBox.Multiline = true;
+            fieldsDisplayTextBox.ReadOnly = true;
+            fieldsDisplayTextBox.ScrollBars = ScrollBars.Vertical;
+            fieldsDisplayTextBox.Size = new Size(715, 185);
+
+            encryptButton.Location = new Point(700, 305);
             encryptButton.Size = new Size(105, 40);
             encryptButton.Text = "加密";
             encryptButton.Click += EncryptButton_Click;
@@ -96,7 +129,7 @@
             decryptGroupBox.Controls.Add(decryptButton);
             decryptGroupBox.Controls.Add(decryptedTextLabel);
             decryptGroupBox.Controls.Add(decryptedTextBox);
-            decryptGroupBox.Location = new Point(12, 214);
+            decryptGroupBox.Location = new Point(12, 374);
             decryptGroupBox.Size = new Size(826, 280);
             decryptGroupBox.Text = "解密区（使用公钥验证 License）";
 
@@ -136,7 +169,7 @@
 
             AutoScaleDimensions = new SizeF(7F, 17F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(850, 510);
+            ClientSize = new Size(850, 670);
             Controls.Add(encryptGroupBox);
             Controls.Add(decryptGroupBox);
             Name = "Form1";

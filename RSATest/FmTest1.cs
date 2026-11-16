@@ -1,11 +1,14 @@
 ﻿using System.Security.Cryptography;
 using System.Text;
 using System.Text.Json;
+using System.Text.Json.Serialization;
 
 namespace RSATest
 {
     public partial class FmTest1 : Form
     {
+        private Dictionary<string, string> fields = new();
+
         public FmTest1()
         {
             InitializeComponent();
@@ -35,9 +38,9 @@ namespace RSATest
                 return;
             }
 
-            if (string.IsNullOrEmpty(plainTextTextBox.Text))
+            if (fields.Count == 0)
             {
-                MessageBox.Show("请输入要处理的文本。", "参数错误", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                MessageBox.Show("请至少添加一个字段。", "参数错误", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return;
             }
 
@@ -61,7 +64,8 @@ namespace RSATest
                 using RSA rsa = RSA.Create();
                 rsa.ImportFromPem(File.ReadAllText(privateKeyTextBox.Text));
 
-                byte[] contentBytes = Encoding.UTF8.GetBytes(plainTextTextBox.Text);
+                string fieldsJson = JsonSerializer.Serialize(fields);
+                byte[] contentBytes = Encoding.UTF8.GetBytes(fieldsJson);
                 byte[] signatureBytes = rsa.SignData(
                     contentBytes,
                     HashAlgorithmName.SHA256,
@@ -93,6 +97,46 @@ namespace RSATest
                     "操作失败",
                     MessageBoxButtons.OK,
                     MessageBoxIcon.Error);
+            }
+        }
+
+        private void AddFieldButton_Click(object? sender, EventArgs e)
+        {
+            string fieldName = fieldNameTextBox.Text.Trim();
+            string fieldValue = fieldValueTextBox.Text.Trim();
+
+            if (string.IsNullOrWhiteSpace(fieldName))
+            {
+                MessageBox.Show("请输入字段名。", "参数错误", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+
+            if (string.IsNullOrWhiteSpace(fieldValue))
+            {
+                MessageBox.Show("请输入字段值。", "参数错误", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+
+            fields[fieldName] = fieldValue;
+            fieldNameTextBox.Clear();
+            fieldValueTextBox.Clear();
+            UpdateFieldsDisplay();
+        }
+
+        private void ClearFieldsButton_Click(object? sender, EventArgs e)
+        {
+            fields.Clear();
+            fieldNameTextBox.Clear();
+            fieldValueTextBox.Clear();
+            fieldsDisplayTextBox.Clear();
+        }
+
+        private void UpdateFieldsDisplay()
+        {
+            fieldsDisplayTextBox.Clear();
+            foreach (var kvp in fields)
+            {
+                fieldsDisplayTextBox.AppendText($"{kvp.Key}: {kvp.Value}\r\n");
             }
         }
 
@@ -177,7 +221,19 @@ namespace RSATest
                     return;
                 }
 
-                decryptedTextBox.Text = Encoding.UTF8.GetString(contentBytes);
+                string fieldsJson = Encoding.UTF8.GetString(contentBytes);
+                Dictionary<string, string>? decodedFields = JsonSerializer.Deserialize<Dictionary<string, string>>(fieldsJson);
+
+                if (decodedFields is not null)
+                {
+                    StringBuilder displayText = new();
+                    foreach (var kvp in decodedFields)
+                    {
+                        displayText.AppendLine($"{kvp.Key}: {kvp.Value}");
+                    }
+                    decryptedTextBox.Text = displayText.ToString();
+                }
+
                 MessageBox.Show("license 验证成功。", "操作成功", MessageBoxButtons.OK, MessageBoxIcon.Information);
             }
             catch (Exception exception) when (exception is CryptographicException || exception is JsonException || exception is FormatException || exception is InvalidDataException || exception is IOException || exception is UnauthorizedAccessException)
