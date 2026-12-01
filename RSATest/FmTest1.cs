@@ -140,15 +140,22 @@ namespace RSATest
                     HashAlgorithmName.SHA256,
                     RSASignaturePadding.Pkcs1);
 
+                var fieldsTmp = new Dictionary<string, string>(fields)
+                {
+                    ["_notice"] = "字段明文仅供参考，修改无效。授权信息以签名验证为准。"
+                };
+
                 LicenseDocument license = new()
                 {
                     Content = Convert.ToBase64String(contentBytes),
-                    Signature = Convert.ToBase64String(signatureBytes)
+                    Signature = Convert.ToBase64String(signatureBytes),
+                    Payload = fieldsTmp
                 };
 
                 string json = JsonSerializer.Serialize(license, new JsonSerializerOptions
                 {
-                    WriteIndented = true
+                    WriteIndented = true,
+                    Encoder = System.Text.Encodings.Web.JavaScriptEncoder.UnsafeRelaxedJsonEscaping
                 });
 
                 File.WriteAllText(saveDialog.FileName, json, Encoding.UTF8);
@@ -317,9 +324,20 @@ namespace RSATest
 
         private sealed class LicenseDocument
         {
+            /// <summary>
+            /// Base64 编码的 JSON 字符串，包含所有字段及其值。
+            /// </summary>
             public string Content { get; set; } = string.Empty;
 
+            /// <summary>
+            /// 签名，使用 RSA 私钥对 Content 进行签名后生成的 Base64 编码字符串。
+            /// </summary>
             public string Signature { get; set; } = string.Empty;
+
+            /// <summary>
+            /// 明文负载，包含所有字段及其值的 JSON 字符串。仅用于调试和显示目的，不参与签名验证。
+            /// </summary>
+            public object Payload { get; set; } = new object();
         }
 
     }
