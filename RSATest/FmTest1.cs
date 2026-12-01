@@ -2,6 +2,7 @@
 using System.Text;
 using System.Text.Json;
 using System.Text.Json.Serialization;
+using System.Threading.Tasks;
 
 namespace RSATest
 {
@@ -12,6 +13,74 @@ namespace RSATest
         public FmTest1()
         {
             InitializeComponent();
+        }
+
+        private async void FmTest1_Load(object sender, EventArgs e)
+        {
+            //LoadFieldNames();
+            await LoadFieldNamesAsync();
+        }
+
+        private void LoadFieldNames()
+        {
+            var fieldNamesFilePath = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "licenseFieldNames.txt");
+            var fieldNames = new List<string>();
+
+            if (!File.Exists(fieldNamesFilePath))
+            {
+                return; 
+            }
+
+            var reader = new StreamReader(fieldNamesFilePath);
+            while (!reader.EndOfStream)
+            {
+                var line = (reader.ReadLine()??string.Empty).Trim();
+                if (string.IsNullOrWhiteSpace(line) || line.StartsWith("---") || line.StartsWith("//"))
+                {
+                    continue;
+                }
+                var parts = line.Split("//", StringSplitOptions.RemoveEmptyEntries);
+                if (parts.Length > 0)
+                {
+                    fieldNames.Add(parts[0].Trim());
+                }
+            }
+            this.fieldNameSele.Items.Clear();
+            this.fieldNameSele.Items.AddRange(fieldNames.ToArray());
+        }
+
+        private async Task LoadFieldNamesAsync()
+        {
+            try
+            {
+                var fieldNamesFilePath = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "licenseFieldNames.txt");
+                var fieldNames = new List<string>();
+                if (!File.Exists(fieldNamesFilePath))
+                {
+                    return;
+                }
+
+                var lines = await File.ReadAllLinesAsync(fieldNamesFilePath);
+                foreach (var line in lines)
+                {
+                    var trimmedLine = (line ?? string.Empty).Trim();
+                    if (string.IsNullOrWhiteSpace(trimmedLine) || trimmedLine.StartsWith("---") || trimmedLine.StartsWith("//"))
+                    {
+                        continue;
+                    }
+                    var parts = trimmedLine.Split("//", StringSplitOptions.RemoveEmptyEntries);
+                    if (parts.Length > 0)
+                    {
+                        fieldNames.Add(parts[0].Trim());
+                    }
+                }
+                this.fieldNameSele.Items.Clear();
+                this.fieldNameSele.Items.AddRange([.. fieldNames]);
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show($"加载字段名失败：\r\n{ex.Message}", "操作失败", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
         }
 
         private void SelectPrivateKeyButton_Click(object? sender, EventArgs e)
@@ -102,7 +171,7 @@ namespace RSATest
 
         private void AddFieldButton_Click(object? sender, EventArgs e)
         {
-            string fieldName = fieldNameTextBox.Text.Trim();
+            string fieldName = Convert.ToString(fieldNameSele.Text);
             string fieldValue = fieldValueTextBox.Text.Trim();
 
             if (string.IsNullOrWhiteSpace(fieldName))
@@ -118,7 +187,7 @@ namespace RSATest
             }
 
             fields[fieldName] = fieldValue;
-            fieldNameTextBox.Clear();
+            //fieldNameTextBox.Clear();
             fieldValueTextBox.Clear();
             UpdateFieldsDisplay();
         }
@@ -126,7 +195,7 @@ namespace RSATest
         private void ClearFieldsButton_Click(object? sender, EventArgs e)
         {
             fields.Clear();
-            fieldNameTextBox.Clear();
+            // fieldNameTextBox.Clear();
             fieldValueTextBox.Clear();
             fieldsDisplayTextBox.Clear();
         }
@@ -136,7 +205,7 @@ namespace RSATest
             fieldsDisplayTextBox.Clear();
             foreach (var kvp in fields)
             {
-                fieldsDisplayTextBox.AppendText($"{kvp.Key}: {kvp.Value}\r\n");
+                fieldsDisplayTextBox.AppendText($"{kvp.Key,-30}\t:\t{kvp.Value}\r\n");
             }
         }
 
@@ -252,5 +321,6 @@ namespace RSATest
 
             public string Signature { get; set; } = string.Empty;
         }
+
     }
 }

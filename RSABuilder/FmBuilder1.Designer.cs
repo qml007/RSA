@@ -32,22 +32,24 @@
         {
             generateKeyButton = new Button();
             SuspendLayout();
-
+            // 
             // generateKeyButton
+            // 
             generateKeyButton.Location = new Point(270, 180);
             generateKeyButton.Name = "generateKeyButton";
             generateKeyButton.Size = new Size(260, 50);
             generateKeyButton.TabIndex = 0;
-            generateKeyButton.Text = "产生非对称加密钥匙";
+            generateKeyButton.Text = "产生非对称加密钥匙(密钥长度:2048位)";
             generateKeyButton.UseVisualStyleBackColor = true;
             generateKeyButton.Click += GenerateKeyButton_Click;
-
-            // Form1
+            // 
+            // FmBuilder1
+            // 
             AutoScaleDimensions = new SizeF(7F, 17F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(800, 450);
             Controls.Add(generateKeyButton);
-            Name = "Form1";
+            Name = "FmBuilder1";
             StartPosition = FormStartPosition.CenterScreen;
             Text = "RSA 非对称加密钥匙生成器";
             ResumeLayout(false);

@@ -1,0 +1,11 @@
+﻿issueId				// 证书唯一 ID，避免重放，可用 UUID 或自增编号
+appCode				// 程序英文名
+issuedAt			// 签发时间，防止系统时钟被恶意回拨
+expireAt			// 过期时间，留空 null 表示永久
+machineCode			// 绑定的机器识别码(客户端编码)，防止证书被复制到其他机器使用)
+customer			// 客户名称，纯展示用
+plan				// 授权级别：basic / pro / enterprise
+features			// 功能白名单，用于灰度控制新功能(basic,ocr,fulltext,ai,...)，留空表示全部功能)
+maxArchiveCount		// 限制档案数量上限，避免功能被无限滥用
+versionMin			// 适用最小版本范围，防止老版本客户端绕过新版加强的校验逻辑
+versionMax			// 适用最大版本范围，防止老版本客户端绕过新版加强的校验逻辑
